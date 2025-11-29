@@ -1,1 +1,1 @@
-# pg-chatbot-project
+# pg-manager-project
