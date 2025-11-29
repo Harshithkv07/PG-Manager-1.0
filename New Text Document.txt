@@ -1,0 +1,1 @@
+python -m PyInstaller --noconsole --name "Moms_PG_Manager" --collect-all sv_ttk gui_app.py

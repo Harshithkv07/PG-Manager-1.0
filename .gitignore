@@ -1,0 +1,12 @@
+# Ignore the environment and build files
+venv/
+__pycache__/
+dist/
+build/
+*.spec
+
+# Ignore local data
+students.json
+rooms_config.json
+*.xlsx
+student_documents/
