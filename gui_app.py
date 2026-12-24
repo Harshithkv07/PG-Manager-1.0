@@ -2,11 +2,76 @@ import webbrowser
 from urllib.parse import quote
 import tkinter as tk
 from tkinter import ttk, messagebox # <--- Added messagebox
-import sv_ttk # <--- NEW IMPORT
 from main import load_student_data, find_student_by_room, add_new_student, save_student_data, load_room_config, get_room_occupancy, export_to_excel, delete_student, calculate_financials,save_room_config
 
+# --- Pure Black Theme Palette ---
+BG_BLACK = "#000000"
+BG_SURFACE = "#111111"
+BG_CONTROL = "#1a1a1a"
+BG_BORDER = "#2a2a2a"
+FG_TEXT = "#ffffff"
+SEL_BG = "#2f60d8"
+
 app_window = tk.Tk()
-sv_ttk.set_theme("dark") # <--- This magic line does 90% of the work
+app_window.configure(bg=BG_BLACK)
+
+# Defaults for classic tk.* widgets (and combobox dropdown listboxes)
+app_window.option_add("*Toplevel.background", BG_BLACK)
+app_window.option_add("*Frame.background", BG_BLACK)
+app_window.option_add("*Label.background", BG_BLACK)
+app_window.option_add("*Label.foreground", FG_TEXT)
+app_window.option_add("*Entry.background", BG_SURFACE)
+app_window.option_add("*Entry.foreground", FG_TEXT)
+app_window.option_add("*Entry.insertBackground", FG_TEXT)
+app_window.option_add("*Entry.highlightBackground", BG_BORDER)
+app_window.option_add("*Entry.highlightColor", SEL_BG)
+app_window.option_add("*Button.background", BG_CONTROL)
+app_window.option_add("*Button.foreground", FG_TEXT)
+app_window.option_add("*Button.activeBackground", BG_BORDER)
+app_window.option_add("*Button.activeForeground", FG_TEXT)
+app_window.option_add("*TCombobox*Listbox.background", BG_SURFACE)
+app_window.option_add("*TCombobox*Listbox.foreground", FG_TEXT)
+app_window.option_add("*TCombobox*Listbox.selectBackground", SEL_BG)
+app_window.option_add("*TCombobox*Listbox.selectForeground", FG_TEXT)
+
+# Configure ttk widgets with 'clam' so pure black colors apply cleanly
+style = ttk.Style()
+style.theme_use("clam")
+style.configure(
+    ".",
+    background=BG_BLACK,
+    foreground=FG_TEXT,
+    fieldbackground=BG_SURFACE,
+    troughcolor=BG_SURFACE,
+    bordercolor=BG_BORDER,
+    lightcolor=BG_CONTROL,
+    darkcolor=BG_BLACK,
+    insertcolor=FG_TEXT,
+    selectbackground=SEL_BG,
+    selectforeground=FG_TEXT,
+)
+style.configure("TFrame", background=BG_BLACK)
+style.configure("TLabel", background=BG_BLACK, foreground=FG_TEXT)
+style.configure("TNotebook", background=BG_BLACK, bordercolor=BG_BORDER)
+style.configure("TNotebook.Tab", background=BG_SURFACE, foreground=FG_TEXT, padding=(10, 5))
+style.map(
+    "TNotebook.Tab",
+    background=[("selected", BG_BLACK), ("active", BG_CONTROL)],
+    foreground=[("selected", FG_TEXT), ("active", FG_TEXT)],
+)
+style.configure("Treeview", background=BG_BLACK, fieldbackground=BG_BLACK, foreground=FG_TEXT, bordercolor=BG_BORDER)
+style.map("Treeview", background=[("selected", SEL_BG)], foreground=[("selected", FG_TEXT)])
+style.configure("Treeview.Heading", background=BG_CONTROL, foreground=FG_TEXT, bordercolor=BG_BORDER)
+style.map("Treeview.Heading", background=[("active", BG_BORDER)])
+style.configure("TButton", background=BG_CONTROL, foreground=FG_TEXT, bordercolor=BG_BORDER)
+style.map("TButton", background=[("active", BG_BORDER)])
+style.configure("TCombobox", fieldbackground=BG_SURFACE, background=BG_CONTROL, foreground=FG_TEXT, arrowcolor=FG_TEXT)
+style.map("TCombobox", fieldbackground=[("readonly", BG_SURFACE)], foreground=[("readonly", FG_TEXT)])
+style.configure("TRadiobutton", background=BG_BLACK, foreground=FG_TEXT)
+style.map("TRadiobutton", background=[("active", BG_BLACK)], foreground=[("active", FG_TEXT)])
+style.configure("Vertical.TScrollbar", background=BG_CONTROL, troughcolor=BG_BLACK, bordercolor=BG_BORDER, arrowcolor=FG_TEXT)
+style.configure("Horizontal.TScrollbar", background=BG_CONTROL, troughcolor=BG_BLACK, bordercolor=BG_BORDER, arrowcolor=FG_TEXT)
+style.configure("green.Horizontal.TProgressbar", background="#28a745", troughcolor=BG_CONTROL, bordercolor=BG_BORDER, lightcolor="#28a745", darkcolor="#1e7e34")
 
 def send_whatsapp(phone, message):
     """
@@ -111,7 +176,7 @@ def open_price_manager():
         except ValueError:
             messagebox.showerror("Error", "Price must be a number.")
 
-    tk.Button(action_frame, text="Update Selected Room Only", command=update_selected, bg="#d1e7dd").pack(pady=5)
+    tk.Button(action_frame, text="Update Selected Room Only", command=update_selected, bg="#d1e7dd", fg="black").pack(pady=5)
 
     # BUTTON 2: Bulk Update (The "Sharing Type" feature)
     def update_bulk():
@@ -154,7 +219,7 @@ def open_price_manager():
         except ValueError:
              messagebox.showerror("Error", "Price must be a number.")
 
-    tk.Button(action_frame, text="Update ALL Rooms of this Sharing Type", command=update_bulk, bg="#fff3cd").pack(pady=5)
+    tk.Button(action_frame, text="Update ALL Rooms of this Sharing Type", command=update_bulk, bg="#fff3cd", fg="black").pack(pady=5)
 
 def handle_reset_month():
     """
@@ -561,7 +626,7 @@ export_btn.pack(side="right") # Put it in the top-right corner
 
 # --- Stats Bar Frame (Fixed Visuals) ---
     # We use 'tk.Frame' (Old style) here to give it a specific background color
-stats_frame = tk.Frame(dashboard_frame, bg="#2d2d2d", relief=tk.RAISED, borderwidth=2)
+stats_frame = tk.Frame(dashboard_frame, bg=BG_BLACK, relief=tk.RAISED, borderwidth=2)
 stats_frame.pack(fill="x", pady=10, padx=5)
 
 # 1. Total Capacity Label
@@ -569,7 +634,7 @@ lbl_total_capacity = tk.Label(
     stats_frame, 
     text="Total: 0", 
     font=("Arial", 12, "bold"), 
-    bg="#2d2d2d", # Match frame background
+    bg=BG_BLACK, # Match frame background
     fg="white"    # White text
 )
 # expand=True and fill="x" ensures they share the space equally
@@ -580,7 +645,7 @@ lbl_total_occupied = tk.Label(
     stats_frame, 
     text="Occupied: 0", 
     font=("Arial", 12, "bold"), 
-    bg="#2d2d2d", 
+    bg=BG_BLACK, 
     fg="#FFD700"  # Gold color for visibility
 )
 lbl_total_occupied.pack(side="left", expand=True, fill="x")
@@ -590,7 +655,7 @@ lbl_total_free = tk.Label(
     stats_frame, 
     text="Available: 0", 
     font=("Arial", 12, "bold"), 
-    bg="#2d2d2d", 
+    bg=BG_BLACK, 
     fg="#90EE90"  # Light Green color
 )
 lbl_total_free.pack(side="left", expand=True, fill="x")
@@ -663,12 +728,12 @@ def refresh_dashboard():
         # Bindings & Labels
         card.bind("<Button-1>", lambda event, r=r_num: show_room_details(r))
 
-        l1 = tk.Label(card, text=f"Room {r_num}", bg=bg_color, font=("Helvetica", 12, "bold"))
+        l1 = tk.Label(card, text=f"Room {r_num}", bg=bg_color, fg="black", font=("Helvetica", 12, "bold"))
         l1.pack()
         l1.bind("<Button-1>", lambda event, r=r_num: show_room_details(r))
         
         status_text = f"{current_occupancy}/{capacity} Beds"
-        l2 = tk.Label(card, text=status_text, bg=bg_color)
+        l2 = tk.Label(card, text=status_text, bg=bg_color, fg="black")
         l2.pack()
         l2.bind("<Button-1>", lambda event, r=r_num: show_room_details(r))
 
@@ -777,6 +842,7 @@ add_button = tk.Button(
 master=add_frame,
 text="💾 Save Student to Database",
 bg="#d1e7dd",
+fg="black",
 font=("Arial", 12, "bold"),
 command=handle_add_student
 )
@@ -788,7 +854,7 @@ add_status_label = tk.Label(
     text="",
     font=("Arial", 12, "bold"),
     fg="green",
-    bg="#1c1c1c" # Dark background to blend in with the Dark Theme
+    bg=BG_BLACK # Pure black background to match theme
 )
 # -----------------------------------------------
 # --- Master List Logic (Tab 4) ---
@@ -839,7 +905,7 @@ def view_full_profile(event):
         profile.title(f"Student Profile: {name}")
         profile.geometry("400x550")
         
-        tk.Label(profile, text="Student Full Profile", font=("Arial", 14, "bold"), fg="blue").pack(pady=10)
+        tk.Label(profile, text="Student Full Profile", font=("Arial", 14, "bold"), fg="#4da6ff").pack(pady=10)
         
         # Helper to create rows
         def add_row(label, value):
@@ -991,11 +1057,7 @@ lbl_potential = ttk.Label(stats_container, text="Potential: ₹0", font=("Arial"
 lbl_potential.pack(side="right")
 
 # The Progress Bar (The Visual Graph)
-# We use a "style" to make it green
-style = ttk.Style()
-style.theme_use('default')
-style.configure("green.Horizontal.TProgressbar", background='green')
-
+# Uses "green.Horizontal.TProgressbar" configured at the top of the file
 revenue_progress = ttk.Progressbar(
     finance_frame, 
     orient="horizontal", 
@@ -1033,6 +1095,7 @@ btn_mark_paid = tk.Button(
     action_frame, 
     text="✅ Mark Selected as Paid", 
     bg="#d1e7dd", # Greenish
+    fg="black",
     font=("Arial", 11),
     command=handle_mark_paid
 )
@@ -1043,6 +1106,7 @@ btn_remind = tk.Button(
     action_frame, 
     text="💬 Send Reminder", 
     bg="#fff3cd", # Light Orange
+    fg="black",
     font=("Arial", 11),
     command=handle_send_reminder
 )
@@ -1053,15 +1117,16 @@ btn_reset = tk.Button(
     action_frame, 
     text="🔄 Start New Month (Reset All)", 
     bg="#f8d7da", # Reddish
+    fg="black",
     font=("Arial", 11),
     command=handle_reset_month
 )
 btn_reset.pack(side="right", expand=True, fill="x", padx=5)
 
 # 3. Define "Tags" for Color Coding
-# Rows tagged 'paid' will be green, 'pending' will be light red
-rent_table.tag_configure("paid", background="#d1e7dd")      # Light Green
-rent_table.tag_configure("pending", background="#f8d7da")   # Light Red
+# Rows tagged 'paid' will be dark green, 'pending' will be dark red
+rent_table.tag_configure("paid", background="#143326", foreground="white")      # Dark Green
+rent_table.tag_configure("pending", background="#3b1519", foreground="white")   # Dark Red
 
 def refresh_finance_tab():
     """
@@ -1153,7 +1218,7 @@ entry_pass = tk.Entry(login_window, show="*") # Hide password
 entry_pass.pack()
 entry_pass.bind("<Return>", check_login) # Allow pressing Enter
 
-tk.Button(login_window, text="Login", bg="#d1e7dd", command=check_login).pack(pady=20)
+tk.Button(login_window, text="Login", bg="#d1e7dd", fg="black", command=check_login).pack(pady=20)
 
 # Run the Main Loop (This runs both windows)
 app_window.mainloop()
